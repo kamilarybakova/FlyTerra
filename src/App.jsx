@@ -1,0 +1,22 @@
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Signup from './signup/Signup';
+import Login from './login/Login';
+import PasswordReset from './password_reset/PasswordReset';
+import NewPassword from './set_new_password/NewPassword';
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Navigate to="/login" replace />} />
+
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/reset/password" element={<PasswordReset />} />
+        <Route path="/set/new/password" element={<NewPassword />} />
+      </Routes>
+    </Router>
+  );
+}
+
+export default App;

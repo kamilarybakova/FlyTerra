@@ -1,0 +1,276 @@
+/* --- Global Styles & Setup --- */
+:root {
+    --primary-color: #1A2B3B;
+    --secondary-color: #B38F6F;
+    --text-dark: #334155;
+    --text-light: #64748B;
+    --background-light: #F8FAFC;
+    --border-color: #E2E8F0;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    overflow: hidden;
+}
+
+/* --- Main Container Layout (Mobile First) --- */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: white;
+}
+
+/* --- Left Column: Login Form --- */
+.login-left {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 2rem 1rem;
+    overflow-y: auto;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    padding: 2.5rem 2rem;
+    background: white;
+    border-radius: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* --- Typography --- */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.subtitle {
+    color: var(--text-light);
+    margin-top: 0;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* --- Form Elements --- */
+.input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+    background-color: white;
+    color: black; 
+}
+
+.input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* --- Remember Me / Forgot Password Row --- */
+.row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+/* --- Checkbox Styling --- */
+.remember input[type="checkbox"] {
+    margin-right: 0.5rem;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 0.3rem;
+    background-color: white;
+    border: 2px solid var(--primary-color);
+    cursor: pointer;
+    vertical-align: middle;
+    position: relative;
+    transition: background-color 0.1s, border-color 0.1s;
+}
+
+/* Checkmark (when checked) */
+.remember input[type="checkbox"]:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.remember input[type="checkbox"]:checked::after {
+    content: '✓';
+    font-size: 0.8rem;
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.text-btn:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* --- Primary Login Button --- */
+.login-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.login-btn:hover {
+    background-color: #1a3070;
+}
+
+.login-btn:active {
+    transform: scale(0.99);
+}
+
+/* --- Sign Up Text --- */
+.signup-text {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--text-light);
+}
+
+.signup-text a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+/* --- Divider --- */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 2rem 0;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.divider:not(:empty)::before {
+    margin-right: 1rem;
+}
+
+.divider:not(:empty)::after {
+    margin-left: 1rem;
+}
+
+/* --- Social Buttons --- */
+.social-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background: white;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.social-btn:hover {
+    background-color: var(--background-light);
+    border-color: var(--primary-color);
+}
+
+/* --- Right Column: Image (Hidden on Mobile) --- */
+.login-right {
+    display: none;
+}
+
+/* --- Desktop Styles (Split Screen) */
+@media (min-width: 900px) {
+    .login-container {
+        flex-direction: row;
+    }
+
+    .login-left {
+        flex: 1;
+        padding: 0;
+        height: 100vh;
+    }
+
+    .login-right {
+        display: block;
+        flex: 1;
+        background-color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-right img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.8;
+        filter: grayscale(10%);
+    }
+
+    .login-box {
+        padding: 3rem;
+        box-shadow: none;
+        background: white;
+    }
+}
