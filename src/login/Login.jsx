@@ -1,4 +1,9 @@
+// ============================================
+// STEP 5: Update Login component
+// ============================================
+// Login.js
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './Login.css';
 import { Link } from 'react-router-dom';
 import loginImage from '../assets/image.png';
@@ -10,6 +15,7 @@ import visibleIcon from '../assets/ic_visible.svg';
 import invisibleIcon from '../assets/ic_invisible.svg';
 
 function Login() {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -20,28 +26,25 @@ function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Add your login logic here
     console.log('Login attempt:', { email, password });
   };
 
   return (
     <div className="login-container">
-      
       <div className="login-left">
         <div className="login-box">
-          
           <div className="logo">
             <img src={logoImage} alt="Flyterra Logo" />
           </div>
 
-          <h2>Login</h2>
-          <p className="subtitle">Login to access your Flyterra account</p>
+          <h2>{t('login.title')}</h2>
+          <p className="subtitle">{t('login.subtitle')}</p>
 
           <form onSubmit={handleSubmit}>
             <input
               type="email"
               className="input"
-              placeholder="Email"
+              placeholder={t('login.email')}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -51,7 +54,7 @@ function Login() {
               <input
                 type={showPassword ? "text" : "password"}
                 className="input"
-                placeholder="Password"
+                placeholder={t('login.password')}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -60,11 +63,11 @@ function Login() {
                 type="button"
                 className="password-toggle-btn"
                 onClick={togglePasswordVisibility}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? t('common.hidePassword') : t('common.showPassword')}
               >
                 <img 
                   src={showPassword ? invisibleIcon : visibleIcon} 
-                  alt={showPassword ? "Hide password" : "Show password"}
+                  alt={showPassword ? t('common.hidePassword') : t('common.showPassword')}
                   width="20"
                   height="20"
                 />
@@ -73,21 +76,21 @@ function Login() {
 
             <div className="row-between">
               <label className="remember">
-                <input type="checkbox" /> Remember me
+                <input type="checkbox" /> {t('login.rememberMe')}
               </label>
-              <button className="text-btn">
-                <Link to="/reset/password">Forgot password?</Link>
-              </button>
+              <Link to="/reset/password" className="text-btn">
+                {t('login.forgotPassword')}
+              </Link>
             </div>
 
-            <button type="submit" className="login-btn">Login</button>
+            <button type="submit" className="login-btn">{t('login.loginButton')}</button>
           </form>
 
           <p className="signup-text">
-            Don't have an account? <Link to="/signup">Sign up</Link>
+            {t('login.noAccount')} <Link to="/signup">{t('login.signUp')}</Link>
           </p>
 
-          <div className="divider">Or login with</div>
+          <div className="divider">{t('login.orLoginWith')}</div>
 
           <div className="social-row">
             <button className="social-btn">
@@ -100,14 +103,12 @@ function Login() {
               <img src={appleImage} alt="apple" />
             </button>
           </div>
-
         </div>
       </div>
 
       <div className="login-right">
         <img src={loginImage} alt="Flyterra" />
       </div>
-
     </div>
   );
 }

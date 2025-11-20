@@ -1,0 +1,44 @@
+{
+  "login": {
+    "title": "Login",
+    "subtitle": "Login to access your Flyterra account",
+    "email": "Email",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "loginButton": "Login",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "orLoginWith": "Or login with"
+  },
+  "signup": {
+    "title": "Sign up",
+    "subtitle": "Let's get you all set up so you can access your personal account",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "agreeToTerms": "I agree to all the Terms and Privacy Policies",
+    "createAccount": "Create account",
+    "alreadyHaveAccount": "Already have an account?",
+    "login": "Login",
+    "orSignUpWith": "Or sign up with"
+  },
+  "forgot_password": {
+    "title": "Forgot password?",
+    "subtitle": "Don’t worry, happens to all of us. Enter your email below to recover your password"
+  },
+  "newPassword": {
+    "title": "Set a password",
+    "subtitle": "Your previous password has been reset. Please set a new password for your account",
+    "enterPassword": "Enter new password",
+    "reenterPassword": "Re-enter new password",
+    "submit": "Submit"
+  },
+  "common": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  }
+}

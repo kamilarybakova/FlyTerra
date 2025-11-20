@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import './Signup.css';
 import loginImage from '../assets/image.png';
 import logoImage from '../assets/ic_logo.svg';
@@ -10,6 +11,7 @@ import invisibleIcon from '../assets/ic_invisible.svg';
 import { Link } from 'react-router-dom';
 
 function Signup() {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
@@ -40,6 +42,13 @@ function Signup() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    
+    // Check if passwords match
+    if (formData.password !== formData.confirmPassword) {
+      alert(t('signup.passwordMismatch'));
+      return;
+    }
+    
     // Add your signup logic here
     console.log('Signup attempt:', formData);
   };
@@ -54,15 +63,15 @@ function Signup() {
             <img src={logoImage} alt="Flyterra Logo" />
           </div>
 
-          <h2>Sign up</h2>
-          <p className="subtitle">Let's get you all set up so you can access your personal account.</p>
+          <h2>{t('signup.title')}</h2>
+          <p className="subtitle">{t('signup.subtitle')}</p>
 
           <form onSubmit={handleSubmit}>
             <div className="input-row">
               <input
                 type="text"
                 className="input"
-                placeholder="First Name"
+                placeholder={t('signup.firstName')}
                 name="firstName"
                 value={formData.firstName}
                 onChange={handleChange}
@@ -71,7 +80,7 @@ function Signup() {
               <input
                 type="text"
                 className="input"
-                placeholder="Last Name"
+                placeholder={t('signup.lastName')}
                 name="lastName"
                 value={formData.lastName}
                 onChange={handleChange}
@@ -83,7 +92,7 @@ function Signup() {
               <input
                 type="email"
                 className="input"
-                placeholder="Email"
+                placeholder={t('signup.email')}
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
@@ -92,7 +101,7 @@ function Signup() {
               <input
                 type="tel"
                 className="input"
-                placeholder="Phone number"
+                placeholder={t('signup.phone')}
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
@@ -105,21 +114,22 @@ function Signup() {
               <input
                 type={showPassword ? "text" : "password"}
                 className="input"
-                placeholder="Password"
+                placeholder={t('signup.password')}
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
                 required
+                minLength="8"
               />
               <button
                 type="button"
                 className="password-toggle-btn"
                 onClick={togglePasswordVisibility}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? t('common.hidePassword') : t('common.showPassword')}
               >
                 <img 
                   src={showPassword ? invisibleIcon : visibleIcon} 
-                  alt={showPassword ? "Hide password" : "Show password"}
+                  alt={showPassword ? t('common.hidePassword') : t('common.showPassword')}
                   width="20"
                   height="20"
                 />
@@ -130,21 +140,22 @@ function Signup() {
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 className="input"
-                placeholder="Confirm Password"
+                placeholder={t('signup.confirmPassword')}
                 name="confirmPassword"
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 required
+                minLength="8"
               />
               <button
                 type="button"
                 className="password-toggle-btn"
                 onClick={toggleConfirmPasswordVisibility}
-                aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                aria-label={showConfirmPassword ? t('common.hidePassword') : t('common.showPassword')}
               >
                 <img 
                   src={showConfirmPassword ? invisibleIcon : visibleIcon} 
-                  alt={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                  alt={showConfirmPassword ? t('common.hidePassword') : t('common.showPassword')}
                   width="20"
                   height="20"
                 />
@@ -160,18 +171,18 @@ function Signup() {
                   onChange={handleChange}
                   required
                 /> 
-                I agree to all the Terms and Privacy Policies
+                {t('signup.agreeToTerms')}
               </label>
             </div>
 
-            <button type="submit" className="signup-btn">Create account</button>
+            <button type="submit" className="signup-btn">{t('signup.createAccount')}</button>
           </form>
 
           <p className="signup-text">
-            Already have an account? <Link to="/login">Login</Link>
+            {t('signup.alreadyHaveAccount')} <Link to="/login">{t('signup.login')}</Link>
           </p>
 
-          <div className="divider">Or sign up with</div>
+          <div className="divider">{t('signup.orSignUpWith')}</div>
 
           <div className="social-row">
             <button className="social-btn">
