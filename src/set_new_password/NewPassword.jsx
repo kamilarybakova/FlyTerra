@@ -1,53 +1,117 @@
-import React, { useState } from 'react';
-import './NewPassword.css';
+// NewPassword.js
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import './NewPassword.css';
+import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import loginImage from '../assets/image.png';
 import logoImage from '../assets/ic_logo.svg';
+import facebookImage from '../assets/ic_facebook.svg';
+import googleImage from '../assets/ic_google.svg';
+import appleImage from '../assets/ic_apple.svg';
 import visibleIcon from '../assets/ic_visible.svg';
 import invisibleIcon from '../assets/ic_invisible.svg';
+import { api } from '../api';
 
 function NewPassword() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const fixedSearch = location.search.replace(/&amp;/g, "&");
+  const queryParams = new URLSearchParams(fixedSearch);
 
+  const uidParam = queryParams.get("uid");
+  const tokenParam = queryParams.get("token");
+  
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [formData, setFormData] = useState({
-    password: '',
-    confirmPassword: ''
+  const [loading, setLoading] = useState(false);
+
+  const [toast, setToast] = useState({
+    visible: false,
+    message: "",
+    type: "error"
   });
 
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
+  const showToast = (message, type = "error") => {
+    setToast({ visible: true, message, type });
+    setTimeout(() => setToast({ visible: false, message: "", type: "error" }), 3000);
   };
 
-  const toggleConfirmPasswordVisibility = () => {
-    setShowConfirmPassword(!showConfirmPassword);
+  const [formData, setFormData] = useState({
+    uid: '',
+    token: '',
+    new_password: '',
+    new_password2: ''
+  });
+
+  useEffect(() => {
+    setFormData(prev => ({
+      ...prev,
+      uid: uidParam || '',
+      token: tokenParam || ''
+    }));
+  }, [uidParam, tokenParam]);
+
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(prev => !prev);
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (formData.password !== formData.confirmPassword) {
-      alert(t('newPassword.passwordMismatch'));
+    if (formData.new_password !== formData.new_password2) {
+      showToast(t("newPassword.mismatch") || "Passwords do not match");
       return;
     }
 
-    console.log('New password submit:', formData);
+    try {
+      setLoading(true);
+      const res = await api.post('/users/password-reset-confirm/', formData);
+
+      localStorage.setItem("access", res.data.access);
+      localStorage.setItem("refresh", res.data.refresh);
+      localStorage.setItem("user", JSON.stringify(res.data.user));
+
+      showToast(t("newPassword.success") || "Password changed!", "success");
+
+      setTimeout(() => navigate('/login'), 1200);
+
+    } catch (err) {
+      let errorMsg = "password reset failed";
+
+      if (err.response?.data) {
+        errorMsg = Object.entries(err.response.data)
+          .map(([field, messages]) => `${field}: ${messages.join(", ")}`)
+          .join("\n");
+      }
+
+      showToast(errorMsg);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="container">
-      
-      <div className="left">
-        <div className="box">
+    <div className="login-container">
+
+      {/* TOAST */}
+      {toast.visible && (
+        <div className={`toast ${toast.type}`}>
+          {toast.message}
+        </div>
+      )}
+
+      <div className="login-left">
+        <div className="login-box">
 
           <div className="logo">
             <img src={logoImage} alt="Flyterra Logo" />
@@ -58,71 +122,81 @@ function NewPassword() {
 
           <form onSubmit={handleSubmit}>
 
-            {/* New password */}
+            {/* new password */}
             <div className="password-input-wrapper">
               <input
                 type={showPassword ? "text" : "password"}
                 className="input"
                 placeholder={t('newPassword.enterPassword')}
-                name="password"
-                value={formData.password}
+                name="new_password"
+                value={formData.new_password}
                 onChange={handleChange}
                 required
-                minLength="8"
               />
 
               <button
                 type="button"
                 className="password-toggle-btn"
                 onClick={togglePasswordVisibility}
-                aria-label={showPassword ? t('common.hidePassword') : t('common.showPassword')}
               >
                 <img 
                   src={showPassword ? invisibleIcon : visibleIcon}
-                  alt={showPassword ? t('common.hidePassword') : t('common.showPassword')}
+                  alt="toggle visibility"
                   width="20"
                   height="20"
                 />
               </button>
             </div>
 
-            {/* Confirm password */}
+            {/* confirm new password */}
             <div className="password-input-wrapper">
               <input
-                type={showConfirmPassword ? "text" : "password"}
+                type={showPassword ? "text" : "password"}
                 className="input"
                 placeholder={t('newPassword.reenterPassword')}
-                name="confirmPassword"
-                value={formData.confirmPassword}
+                name="new_password2"
+                value={formData.new_password2}
                 onChange={handleChange}
                 required
-                minLength="8"
               />
 
               <button
                 type="button"
                 className="password-toggle-btn"
-                onClick={toggleConfirmPasswordVisibility}
-                aria-label={showConfirmPassword ? t('common.hidePassword') : t('common.showPassword')}
+                onClick={togglePasswordVisibility}
               >
                 <img 
-                  src={showConfirmPassword ? invisibleIcon : visibleIcon}
-                  alt={showConfirmPassword ? t('common.hidePassword') : t('common.showPassword')}
+                  src={showPassword ? invisibleIcon : visibleIcon}
+                  alt="toggle visibility"
                   width="20"
                   height="20"
                 />
               </button>
             </div>
 
-            <button type="submit" className="action-btn">
-              {t('newPassword.submit')}
+            <button type="submit" className="login-btn" disabled={loading}>
+              {loading ? "Loading..." : t('newPassword.submit')}
             </button>
           </form>
+
+          <div className="divider">{t('login.orLoginWith')}</div>
+
+          <div className="social-row">
+            <button className="social-btn">
+              <img src={facebookImage} alt="facebook" />
+            </button>
+            <button className="social-btn">
+              <img src={googleImage} alt="google" />
+            </button>
+            <button className="social-btn">
+              <img src={appleImage} alt="apple" />
+            </button>
+          </div>
 
         </div>
       </div>
 
-      <div className="right">
+      <div className="login-right">
         <img src={loginImage} alt="Flyterra" />
       </div>
 

@@ -9,9 +9,14 @@ import appleImage from '../assets/ic_apple.svg';
 import visibleIcon from '../assets/ic_visible.svg';
 import invisibleIcon from '../assets/ic_invisible.svg';
 import { Link } from 'react-router-dom';
+import { api } from '../api';
+import { useNavigate } from 'react-router-dom';
+import loginWithGoogle from "../firebaseGoogleLogin";
 
 function Signup() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
@@ -20,9 +25,23 @@ function Signup() {
     email: '',
     phone: '',
     password: '',
+    password2: '',
     confirmPassword: '',
     agreedToTerms: false
   });
+
+  const [toast, setToast] = useState({
+    visible: false,
+    message: "",
+    type: "error"
+  });
+
+  const showToast = (message, type = "error") => {
+    setToast({ visible: true, message, type });
+    setTimeout(() => {
+      setToast({ visible: false, message: "", type: "error" });
+    }, 3000);
+  };
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -40,17 +59,51 @@ function Signup() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    // Check if passwords match
+
     if (formData.password !== formData.confirmPassword) {
-      alert(t('signup.passwordMismatch'));
+      showToast(t('signup.passwordMismatch'));
       return;
     }
-    
-    // Add your signup logic here
-    console.log('Signup attempt:', formData);
+
+    try {
+      const res = await api.post('/users/register/', {
+        email: formData.email,
+        first_name: formData.firstName,
+        last_name: formData.lastName,
+        password: formData.password,
+        password2: formData.confirmPassword, 
+      });
+
+      showToast('Signup successful!', "success");
+      console.log(res.data);
+
+      navigate('/main'); 
+
+    } catch (err) {
+        console.log(err);
+        let errorMsg = "Registration failed";
+
+        if (err.response?.data) {
+          errorMsg = Object.entries(err.response.data)
+            .map(([field, messages]) => `${messages.join(", ")}`)
+            .join("\n");
+        }
+
+        showToast(errorMsg);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    const res = await loginWithGoogle();
+
+    if (res.success) {
+      showToast("Logged in successfully!", "success");
+      navigate("/main");
+    } else {
+      showToast("Google login failed", "error");
+    }
   };
 
   return (
@@ -185,15 +238,15 @@ function Signup() {
           <div className="divider">{t('signup.orSignUpWith')}</div>
 
           <div className="social-row">
-            <button className="social-btn">
+            {/* <button className="social-btn">
               <img src={facebookImage} alt="facebook" />
-            </button>
-            <button className="social-btn">
+            </button> */}
+            <button className="social-btn" onClick={handleGoogleLogin}>
               <img src={googleImage} alt="google" />
             </button>
-            <button className="social-btn">
+            {/* <button className="social-btn">
               <img src={appleImage} alt="apple" />
-            </button>
+            </button> */}
           </div>
 
         </div>

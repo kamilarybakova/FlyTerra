@@ -35,7 +35,9 @@
     "subtitle": "Your previous password has been reset. Please set a new password for your account",
     "enterPassword": "Enter new password",
     "reenterPassword": "Re-enter new password",
-    "submit": "Submit"
+    "submit": "Submit",
+    "mismatch": "Passwords do not match",
+    "success": "Password was changed"
   },
   "common": {
     "showPassword": "Show password",

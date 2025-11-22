@@ -3,13 +3,15 @@ import Signup from './signup/Signup';
 import Login from './login/Login';
 import PasswordReset from './password_reset/PasswordReset';
 import NewPassword from './set_new_password/NewPassword';
+import Landing from './landing/landing';
 
 function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/" element={<Navigate to="/main" replace />} />
 
+        <Route path="/main" element={<Landing />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/reset/password" element={<PasswordReset />} />
