@@ -47,7 +47,7 @@
     "tours": "Tours"
   },
   "home": {
-    "heroSubtitle": "Helping Others",
+    "heroSubtitle": "Helping You",
     "heroTitle": "LIVE & TRAVEL",
     "heroDescription": "Special offers to suit your plan",
     "tabs": {
@@ -82,7 +82,7 @@
     },
     "topDestinations": {
       "title": "Top Destinations",
-      "subtitle": "Discover amazing places around the world\nFind the perfect destination for your next adventure with flights, hotels, and resorts.",
+      "subtitle": "Discover amazing places around the world.\nFind the perfect destination for your next adventure with flights, hotels, and resorts.",
       "seeMore": "See More",
       "services": "Flights • Hotels • Resorts"
     },
