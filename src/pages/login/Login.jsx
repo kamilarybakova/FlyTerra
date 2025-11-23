@@ -10,8 +10,9 @@ import googleImage from '../assets/ic_google.svg';
 import appleImage from '../assets/ic_apple.svg';
 import visibleIcon from '../assets/ic_visible.svg';
 import invisibleIcon from '../assets/ic_invisible.svg';
-import { api } from '../api';
-import loginWithGoogle from "../firebaseGoogleLogin";
+import { api } from '../../api/api';
+import loginWithGoogle from "../../services/auth_service";
+import SocialButton from "../../components/SocialButton"
 
 
 function Login() {
@@ -29,17 +30,10 @@ function Login() {
     setShowPassword(!showPassword);
   };
 
-  const [toast, setToast] = useState({
-    visible: false,
-    message: "",
-    type: "error"
-  });
+  const [toast, setToast] = useState({ visible: false, message: "", type: "error" });
 
   const showToast = (message, type = "error") => {
     setToast({ visible: true, message, type });
-    setTimeout(() => {
-      setToast({ visible: false, message: "", type: "error" });
-    }, 3000);
   };
 
   const handleChange = (e) => {
@@ -171,15 +165,7 @@ function Login() {
           <div className="divider">{t('login.orLoginWith')}</div>
 
           <div className="social-row">
-            {/* <button className="social-btn">
-              <img src={facebookImage} alt="facebook" />
-            </button> */}
-            <button className="social-btn" onClick={handleGoogleLogin}>
-              <img src={googleImage} alt="google" />
-            </button>
-            {/* <button className="social-btn">
-              <img src={appleImage} alt="apple" />
-            </button> */}
+            <SocialButton icon={googleImage} alt="google" onClick={handleGoogleLogin} />
           </div>
 
         </div>

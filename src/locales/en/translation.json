@@ -42,5 +42,86 @@
   "common": {
     "showPassword": "Show password",
     "hidePassword": "Hide password"
+  },
+  "main": {
+    "tours": "Tours"
+  },
+  "home": {
+    "heroSubtitle": "Helping Others",
+    "heroTitle": "LIVE & TRAVEL",
+    "heroDescription": "Special offers to suit your plan",
+    "tabs": {
+      "tours": "Tours",
+      "flights": "Flights",
+      "stays": "Stays"
+    },
+    "search": {
+      "destination": "Destination",
+      "destinationPlaceholder": "Maldives, Turkey, Dubai...",
+      "tourType": "Tour Type",
+      "tourTypes": {
+        "all": "All Tours",
+        "adventure": "Adventure",
+        "cultural": "Cultural",
+        "beach": "Beach & Relaxation",
+        "family": "Family",
+        "honeymoon": "Honeymoon"
+      },
+      "departureDate": "Departure Date",
+      "departureDatePlaceholder": "07 Nov 22",
+      "travelers": "Travelers",
+      "travelersPlaceholder": "2 Adults, 1 Child",
+      "searchButton": "Search Tours"
+    }
+  },
+  "lastMinuteTours": {
+      "title": "Last Minute Tours",
+      "subtitle": "Going somewhere to celebrate this season?\nWhether you're going home or roaming somewhere, we have the travel tools to get you to your destination.",
+      "seeMore": "See More",
+      "view": "VIEW"
+    },
+    "topDestinations": {
+      "title": "Top Destinations",
+      "subtitle": "Discover amazing places around the world\nFind the perfect destination for your next adventure with flights, hotels, and resorts.",
+      "seeMore": "See More",
+      "services": "Flights • Hotels • Resorts"
+    },
+    "news": {
+      "title": "Read before you travel",
+      "subtitle": "Stay informed with the latest travel news, tips, and guides",
+      "seeMore": "See More",
+      "readMore": "Read More"
+    },
+    "footer": {
+    "aboutText": "Your trusted partner for unforgettable journeys around the world. Explore, discover, and create memories that last a lifetime.",
+
+    "quickLinks": {
+      "title": "Quick Links",
+      "about": "About Us",
+      "destinations": "Destinations",
+      "tours": "Tours & Packages",
+      "blog": "Travel Blog"
+    },
+
+    "blog": {
+      "title": "Travel Blog",
+      "spring": "Spring Travel Ideas",
+      "summer": "Summer Adventures",
+      "autumn": "Autumn Getaways",
+      "winter": "Winter Escapes"
+    },
+
+    "contact": {
+      "title": "Contact Us",
+      "phone": "+996702185654",
+      "email": "flyterra.agency@gmail.com"
+    },
+
+    "bottom": {
+      "copyright": "© 2025 Flyterra. All rights reserved.",
+      "terms": "Terms & Conditions",
+      "privacy": "Privacy Policy",
+      "cookies": "Cookie Policy"
+    }
   }
 }

@@ -1,6 +1,6 @@
-import { auth, googleProvider } from "./firebase";
+import { auth, googleProvider } from "../api/firebase";
 import { signInWithPopup } from "firebase/auth";
-import { api } from "./api";
+import { api } from "../api/api";
 
 async function loginWithGoogle() {
   try {

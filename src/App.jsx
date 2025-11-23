@@ -1,9 +1,9 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Signup from './signup/Signup';
-import Login from './login/Login';
-import PasswordReset from './password_reset/PasswordReset';
-import NewPassword from './set_new_password/NewPassword';
-import Landing from './landing/landing';
+import Signup from './pages/signup/Signup';
+import Login from './pages/login/Login';
+import PasswordReset from './pages/password_reset/PasswordReset';
+import NewPassword from './pages/set_new_password/NewPassword';
+import Landing from './pages/landing/landing';
 
 function App() {
   return (

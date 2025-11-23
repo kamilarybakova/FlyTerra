@@ -10,7 +10,7 @@ import googleImage from '../assets/ic_google.svg';
 import appleImage from '../assets/ic_apple.svg';
 import visibleIcon from '../assets/ic_visible.svg';
 import invisibleIcon from '../assets/ic_invisible.svg';
-import { api } from '../api';
+import { api } from '../../api/api';
 
 function NewPassword() {
   const { t } = useTranslation();
@@ -25,15 +25,10 @@ function NewPassword() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const [toast, setToast] = useState({
-    visible: false,
-    message: "",
-    type: "error"
-  });
-
+  const [toast, setToast] = useState({ visible: false, message: "", type: "error" });
+  
   const showToast = (message, type = "error") => {
     setToast({ visible: true, message, type });
-    setTimeout(() => setToast({ visible: false, message: "", type: "error" }), 3000);
   };
 
   const [formData, setFormData] = useState({
