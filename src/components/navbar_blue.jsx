@@ -3,10 +3,11 @@ import { MdTravelExplore } from "react-icons/md";
 import { FiLogOut } from "react-icons/fi"; 
 import { useTranslation } from 'react-i18next';
 import languageIcon from '../pages/assets/ic_language.svg';
-import { Link } from 'react-router-dom'; 
+import { Link, useNavigate } from 'react-router-dom'; 
 
 const NavbarBlue = () => {
   const { i18n, t } = useTranslation();
+  const navigate = useNavigate(); 
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
@@ -20,10 +21,15 @@ const NavbarBlue = () => {
     window.location.reload();
   };
 
+  const handleLNavigation = () => {
+    console.log("clicked")
+    navigate('/tours/')
+  };
+
   return (
     <nav className="navbar-blue">
-      <div className="nav-left">
-        <button className="tours-btn">
+       <div className="nav-left">
+        <button className="tours-btn" onClick={handleLNavigation}>
           <MdTravelExplore size={20} />
           <span>{t('main.tours')}</span>
         </button>

@@ -4,9 +4,11 @@ import { FiLogOut } from "react-icons/fi"; // logout icon
 import { useTranslation } from 'react-i18next';
 import languageIcon from '../pages/assets/ic_language.svg';
 import { Link } from 'react-router-dom'; 
+import { useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
   const { i18n, t } = useTranslation();
+  const navigate = useNavigate(); 
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
@@ -20,10 +22,14 @@ const Navbar = () => {
     window.location.reload(); 
   };
 
+  const handleLNavigation = () => {
+    navigate('/tours/')
+  };
+
   return (
     <nav className="navbar">
       <div className="nav-left">
-        <button className="tours-btn">
+        <button className="tours-btn"  onClick={handleLNavigation} >
           <MdTravelExplore size={20} />
           <span>{t('main.tours')}</span>
         </button>

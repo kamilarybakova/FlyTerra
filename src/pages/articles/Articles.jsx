@@ -58,7 +58,6 @@ function Articles() {
         <div className="articles-loading">
           <div className="spinner"></div>
         </div>
-        <Footer />
       </>
     );
   }

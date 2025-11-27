@@ -7,6 +7,7 @@ import Landing from './pages/landing/landing';
 import TourDetails from './pages/tour/TourDetails';
 import Tours from './pages/tour/Tours';
 import Articles from './pages/articles/Articles';
+import ArticleDetail from './pages/articles/ArticleDetail';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/tour/:id" element={<TourDetails />} />
         <Route path="/tours/" element={<Tours />} />
         <Route path="/articles/" element={<Articles />} />
+        <Route path="/articles/:id" element={<ArticleDetail />} />
       </Routes>
     </Router>
   );
