@@ -1,6 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { useTranslation } from 'react-i18next';
+import { api } from '../api/api';
+import { useNavigate } from 'react-router-dom';
 
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
@@ -11,73 +13,53 @@ import { EffectCoverflow, Pagination, Navigation, Autoplay } from 'swiper/module
 
 function LastMinuteTours() {
   const { t } = useTranslation();
+  const navigate = useNavigate(); 
 
   const navigationPrevRef = useRef(null);
   const navigationNextRef = useRef(null);
 
-  const tours = [
-    {
-      id: 1,
-      country: 'Maldives',
-      date: 'Dec 15 - Dec 22',
-      image: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80'
-    },
-    {
-      id: 2,
-      country: 'Switzerland',
-      date: 'Jan 5 - Jan 12',
-      image: 'https://images.unsplash.com/photo-1527004013197-933c4bb611b3?w=800&q=80'
-    },
-    {
-      id: 3,
-      country: 'Japan',
-      date: 'Feb 10 - Feb 17',
-      image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80'
-    },
-    {
-      id: 4,
-      country: 'Greece',
-      date: 'Mar 20 - Mar 27',
-      image: 'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=800&q=80'
-    },
-    {
-      id: 5,
-      country: 'Iceland',
-      date: 'Apr 8 - Apr 15',
-      image: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=800&q=80'
-    },
-    {
-      id: 6,
-      country: 'Iceland',
-      date: 'Apr 8 - Apr 15',
-      image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80'
-    },
-    {
-      id: 7,
-      country: 'Greece',
-      date: 'Mar 20 - Mar 27',
-      image: 'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=800&q=80'
-    },
-    {
-      id: 8,
-      country: 'Iceland',
-      date: 'Apr 8 - Apr 15',
-      image: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=800&q=80'
-    },
-    {
-      id: 9,
-      country: 'Iceland',
-      date: 'Apr 8 - Apr 15',
-      image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80'
-    }
-  ];
+  const [tours, setTours] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const handleViewTour = (country) => {
-    console.log(`Viewing tour for ${country}`);
+  useEffect(() => {
+    const fetchTours = async () => {
+      try {
+        const response = await api.get("/hot-tours/"); 
+        const data = response.data;
+        const formatted = data.map((item, index) => ({
+          id: item.id,
+          country: item.to_city?.name ?? "Unknown",
+          date: `${item.departure_date} · ${item.nights} nights`,
+          image: item.image 
+        }));
+
+        setTours(formatted);
+      } catch (error) {
+        console.error("Failed to fetch tours:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTours();
+  }, []);
+
+
+  if (loading) {
+    return <div style={{ textAlign: "center", padding: "40px" }}>Loading...</div>;
+  }
+
+  if (!loading && tours.length === 0) {
+    return <div style={{ textAlign: "center", padding: "40px" }}>No tours found</div>;
+  }
+
+  const handleViewTour = (id) => {
+    navigate(`/tour/${id}`);
   };
 
+
   const handleSeeMore = () => {
-    console.log('See more clicked');
+    navigate(`/tours/`);
   };
 
   return (
@@ -132,7 +114,7 @@ function LastMinuteTours() {
           {tours.map((tour) => (
             <SwiperSlide key={tour.id}>
               <div className="tour-card">
-                <div 
+                <div
                   className="tour-card-image"
                   style={{ backgroundImage: `url(${tour.image})` }}
                 >
@@ -141,9 +123,9 @@ function LastMinuteTours() {
                 <div className="tour-card-content">
                   <h3 className="tour-country">{tour.country}</h3>
                   <p className="tour-date">{tour.date}</p>
-                  <button 
+                  <button
                     className="tour-view-btn"
-                    onClick={() => handleViewTour(tour.country)}
+                    onClick={() => handleViewTour(tour.id)}
                   >
                     VIEW
                   </button>

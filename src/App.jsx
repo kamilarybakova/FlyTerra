@@ -4,6 +4,9 @@ import Login from './pages/login/Login';
 import PasswordReset from './pages/password_reset/PasswordReset';
 import NewPassword from './pages/set_new_password/NewPassword';
 import Landing from './pages/landing/landing';
+import TourDetails from './pages/tour/TourDetails';
+import Tours from './pages/tour/Tours';
+import Articles from './pages/articles/Articles';
 
 function App() {
   return (
@@ -16,6 +19,9 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/reset/password" element={<PasswordReset />} />
         <Route path="/set/new/password" element={<NewPassword />} />
+        <Route path="/tour/:id" element={<TourDetails />} />
+        <Route path="/tours/" element={<Tours />} />
+        <Route path="/articles/" element={<Articles />} />
       </Routes>
     </Router>
   );

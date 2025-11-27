@@ -1,5 +1,6 @@
 import React from "react";
 import { MdTravelExplore } from "react-icons/md";
+import { FiLogOut } from "react-icons/fi"; // logout icon
 import { useTranslation } from 'react-i18next';
 import languageIcon from '../pages/assets/ic_language.svg';
 import { Link } from 'react-router-dom'; 
@@ -9,6 +10,14 @@ const Navbar = () => {
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
+  };
+
+  const accessToken = localStorage.getItem("access");
+
+  const handleLogout = () => {
+    localStorage.removeItem("access");
+    localStorage.removeItem("refresh");
+    window.location.reload(); 
   };
 
   return (
@@ -40,9 +49,25 @@ const Navbar = () => {
           </div>
         </div>
 
-        <Link to="/login" className="signin-btn">{t('login.loginButton')}</Link>
+        {accessToken ? (
+          <button 
+            className="logout-btn"
+            onClick={handleLogout}
+            title="Sign out"
+          >
+            <FiLogOut size={22} />
+          </button>
+        ) : (
+          <>
+            <Link to="/login" className="signin-btn">
+              {t('login.loginButton')}
+            </Link>
 
-        <Link to="/signup" className="signup-btn">{t('login.signUp')}</Link>
+            <Link to="/signup" className="signup-btn">
+              {t('login.signUp')}
+            </Link>
+          </>
+        )}
       </div>
     </nav>
   );

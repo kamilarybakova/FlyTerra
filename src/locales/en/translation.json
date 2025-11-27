@@ -90,7 +90,8 @@
       "title": "Read before you travel",
       "subtitle": "Stay informed with the latest travel news, tips, and guides",
       "seeMore": "See More",
-      "readMore": "Read More"
+      "readMore": "Read More",
+      "minRead": "min"
     },
     "footer": {
     "aboutText": "Your trusted partner for unforgettable journeys around the world. Explore, discover, and create memories that last a lifetime.",
@@ -123,5 +124,14 @@
       "privacy": "Privacy Policy",
       "cookies": "Cookie Policy"
     }
+  },
+  "tours": {
+      "availableTours": "Available Tours",
+      "desc": "Find yourself a tour that suits you best!"
+    },
+
+  "articles": {
+    "title": "Articles",
+    "subtitle": "Find yourself a tour that suits you best!"
   }
 }

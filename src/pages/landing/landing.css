@@ -30,6 +30,19 @@ html, body, #root {
   justify-content: space-between;
 }
 
+.navbar-blue {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1A2B3B;
+}
+
 /* LEFT */
 .tours-btn {
   display: flex;
@@ -104,6 +117,20 @@ html, body, #root {
   opacity: 0.85;
   background: white;
   color: black;
+}
+
+.logout-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+  padding: 6px;
+  border-radius: 50%;
+  transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(0, 0, 0, 0.05); 
 }
 
 
@@ -626,7 +653,7 @@ html, body, #root {
 }
 
 .news-card {
-  background: rgba(255, 255, 255, 0);
+  background: rgba(255, 6, 6, 0);
   border-radius: 16px;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -636,7 +663,7 @@ html, body, #root {
 
 .news-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0);
 }
 
 .news-image {
@@ -662,7 +689,7 @@ html, body, #root {
 }
 
 .news-content {
-  padding: 20px;
+  padding-top: 20px;
 }
 
 .news-date {

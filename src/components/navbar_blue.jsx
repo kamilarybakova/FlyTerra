@@ -1,0 +1,71 @@
+import React from "react";
+import { MdTravelExplore } from "react-icons/md";
+import { FiLogOut } from "react-icons/fi"; 
+import { useTranslation } from 'react-i18next';
+import languageIcon from '../pages/assets/ic_language.svg';
+import { Link } from 'react-router-dom'; 
+
+const NavbarBlue = () => {
+  const { i18n, t } = useTranslation();
+
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+  };
+
+  const accessToken = localStorage.getItem("access");
+
+  const handleLogout = () => {
+    localStorage.removeItem("access");
+    localStorage.removeItem("refresh");
+    window.location.reload();
+  };
+
+  return (
+    <nav className="navbar-blue">
+      <div className="nav-left">
+        <button className="tours-btn">
+          <MdTravelExplore size={20} />
+          <span>{t('main.tours')}</span>
+        </button>
+      </div>
+
+      <div className="nav-center">
+        <h1 className="logo-text">FlyTerra</h1>
+      </div>
+
+      <div className="nav-right">
+        <div className="lang-dropdown">
+          <div className="language-selector">
+            <img src={languageIcon} alt="Lang" className="lang-icon" />
+            <select
+              value={i18n.language}
+              onChange={(e) => changeLanguage(e.target.value)}
+              className="lang-select"
+            >
+              <option value="en">EN</option>
+              <option value="ru">RU</option>
+              <option value="kg">KG</option>
+            </select>
+          </div>
+        </div>
+
+        {accessToken ? (
+          <button 
+            className="logout-btn"
+            onClick={handleLogout}
+            title="Sign out"
+          >
+            <FiLogOut size={22} />
+          </button>
+        ) : (
+          <>
+            <Link to="/login" className="signin-btn">{t('login.loginButton')}</Link>
+            <Link to="/signup" className="signup-btn">{t('login.signUp')}</Link>
+          </>
+        )}
+      </div>
+    </nav>
+  );
+};
+
+export default NavbarBlue;
